@@ -145,3 +145,5 @@ class MainWindow(QMainWindow):
             self.report_page.refresh_timeline()
         elif sidebar_idx == 6:  # Downloads page
             self.downloads_page.refresh_list()
+        elif sidebar_idx == 8:  # About System page
+            self.about_page.refresh_status()

@@ -3,64 +3,64 @@
     "temperature": "23\u00b0C",
     "condition": "Sunny",
     "icon": "fa5s.sun",
-    "humidity": "78%",
-    "wind": "8.8 km/h",
-    "rain_chance": "15%",
+    "humidity": "57%",
+    "wind": "4.2 km/h",
+    "rain_chance": "2%",
     "uv_index": "N/A",
-    "cloud_cover": 9,
-    "updated_at": "12:41 AM",
-    "updated_at_raw": "2026-11-03 00:41:44",
+    "cloud_cover": 5,
+    "updated_at": "10:32 PM",
+    "updated_at_raw": "2026-12-27 22:32:21",
     "synced_ago": "Just now",
     "forecast": [
         {
-            "day": "Wed",
-            "date": "04 Nov",
-            "temp": "32\u00b0C / 22\u00b0C",
-            "condition": "Cloudy",
-            "icon": "fa5s.cloud",
-            "rain_chance": "10%"
+            "day": "Mon",
+            "date": "28 Dec",
+            "temp": "30\u00b0C / 19\u00b0C",
+            "condition": "Partly Cloudy",
+            "icon": "fa5s.cloud-sun",
+            "rain_chance": "12%"
         },
         {
-            "day": "Thu",
-            "date": "05 Nov",
-            "temp": "32\u00b0C / 22\u00b0C",
-            "condition": "Drizzle",
-            "icon": "fa5s.cloud-rain",
-            "rain_chance": "14%"
-        },
-        {
-            "day": "Fri",
-            "date": "06 Nov",
-            "temp": "31\u00b0C / 22\u00b0C",
-            "condition": "Drizzle",
-            "icon": "fa5s.cloud-rain",
-            "rain_chance": "16%"
-        },
-        {
-            "day": "Sat",
-            "date": "07 Nov",
-            "temp": "31\u00b0C / 22\u00b0C",
-            "condition": "Drizzle",
-            "icon": "fa5s.cloud-rain",
-            "rain_chance": "15%"
-        },
-        {
-            "day": "Sun",
-            "date": "08 Nov",
+            "day": "Tue",
+            "date": "29 Dec",
             "temp": "31\u00b0C / 19\u00b0C",
             "condition": "Partly Cloudy",
             "icon": "fa5s.cloud-sun",
-            "rain_chance": "3%"
+            "rain_chance": "4%"
+        },
+        {
+            "day": "Wed",
+            "date": "30 Dec",
+            "temp": "31\u00b0C / 21\u00b0C",
+            "condition": "Sunny",
+            "icon": "fa5s.sun",
+            "rain_chance": "0%"
+        },
+        {
+            "day": "Thu",
+            "date": "31 Dec",
+            "temp": "31\u00b0C / 21\u00b0C",
+            "condition": "Partly Cloudy",
+            "icon": "fa5s.cloud-sun",
+            "rain_chance": "0%"
+        },
+        {
+            "day": "Fri",
+            "date": "01 Jan",
+            "temp": "31\u00b0C / 21\u00b0C",
+            "condition": "Partly Cloudy",
+            "icon": "fa5s.cloud-sun",
+            "rain_chance": "2%"
         }
     ],
     "agronomy": {
-        "et0": "2.7 mm/day",
-        "et0_val": 2.7,
+        "et0": "3.1 mm/day",
+        "et0_val": 3.1,
         "et0_desc": "Moderate Evaporation",
-        "leaching_risk": "LOW (25%)",
-        "leaching_risk_pct": 25,
+        "leaching_risk": "LOW (18%)",
+        "leaching_risk_pct": 18,
         "spray_status": "OPTIMAL",
-        "max_rain": 16
+        "max_rain": 12
     },
     "ai_advisory": "Favorable agronomic weather window. Ideal conditions for balanced fertigation, routine crop inspection, and foliar spray operations.",
     "is_offline": false,

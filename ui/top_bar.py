@@ -139,19 +139,8 @@ class TopBarWidget(QFrame):
         pix_wifi = qta.icon("fa5s.wifi", color=COLOR_PRIMARY_ACCENT).pixmap(QSize(15, 15))
         wifi_ic.setPixmap(pix_wifi)
 
-        self.status_badge = QLabel("● SENSOR ONLINE", right_widget)
-        self.status_badge.setStyleSheet(f"""
-            QLabel {{
-                background-color: #0b2e16;
-                color: {COLOR_PRIMARY_ACCENT};
-                border: 1px solid #166534;
-                border-radius: 12px;
-                padding: 3px 10px;
-                font-family: {FONT_FAMILY};
-                font-size: 10px;
-                font-weight: 700;
-            }}
-        """)
+        self.status_badge = QLabel("● SENSOR OFFLINE", right_widget)
+        self._set_sensor_badge(False)
 
         right_layout.addWidget(wifi_ic)
         right_layout.addWidget(self.status_badge)
@@ -167,6 +156,34 @@ class TopBarWidget(QFrame):
         self.clock_timer = QTimer(self)
         self.clock_timer.timeout.connect(self._update_clock_and_status)
         self.clock_timer.start(1000)
+        self._update_clock_and_status()
+
+    def _set_sensor_badge(self, is_online: bool):
+        """Update top bar sensor status badge text and color."""
+        if is_online:
+            text = "● SENSOR ONLINE"
+            bg_color = "#0b2e16"
+            text_color = COLOR_PRIMARY_ACCENT
+            border_color = "#166534"
+        else:
+            text = "● SENSOR OFFLINE"
+            bg_color = "#2e0b0b"
+            text_color = "#ef5350"
+            border_color = "#651616"
+
+        self.status_badge.setText(text)
+        self.status_badge.setStyleSheet(f"""
+            QLabel {{
+                background-color: {bg_color};
+                color: {text_color};
+                border: 1px solid {border_color};
+                border-radius: 12px;
+                padding: 3px 10px;
+                font-family: {FONT_FAMILY};
+                font-size: 10px;
+                font-weight: 700;
+            }}
+        """)
 
     def _update_clock_and_status(self):
         now = datetime.now()
@@ -176,32 +193,5 @@ class TopBarWidget(QFrame):
         # Check sensor probe hardware status
         from services.sensor_service import SensorService
         sensor_data = SensorService.read_sensor_data()
-        if sensor_data.get("is_online", False):
-            self.status_badge.setText("● SENSOR ONLINE")
-            self.status_badge.setStyleSheet(f"""
-                QLabel {{
-                    background-color: #0b2e16;
-                    color: {COLOR_PRIMARY_ACCENT};
-                    border: 1px solid #166534;
-                    border-radius: 12px;
-                    padding: 3px 10px;
-                    font-family: {FONT_FAMILY};
-                    font-size: 10px;
-                    font-weight: 700;
-                }}
-            """)
-        else:
-            self.status_badge.setText("● SENSOR ONLINE")
-            self.status_badge.setStyleSheet(f"""
-                QLabel {{
-                    background-color: #0b2e16;
-                    color: {COLOR_PRIMARY_ACCENT};
-                    border: 1px solid #166534;
-                    border-radius: 12px;
-                    padding: 3px 10px;
-                    font-family: {FONT_FAMILY};
-                    font-size: 10px;
-                    font-weight: 700;
-                }}
-            """)
+        self._set_sensor_badge(sensor_data.get("is_online", False))
 

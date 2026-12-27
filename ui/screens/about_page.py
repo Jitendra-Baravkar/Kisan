@@ -14,6 +14,7 @@ from PyQt5.QtWidgets import (
 )
 import qtawesome as qta
 from services.recommendation_service import RecommendationService
+from services.sensor_service import SensorService
 from utils.theme import (
     COLOR_BACKGROUND,
     COLOR_PRIMARY_ACCENT,
@@ -77,19 +78,36 @@ class AboutPage(QWidget):
             ("Supported Crop Classes:", f"{model_info['classes_count']} Crops Dynamic Multi-Output"),
             ("Target Display Hardware:", "Waveshare 7-inch 1024x600 IPS Capacitive Touchscreen"),
             ("Host Compute Device:", "Raspberry Pi (Linux Off-Grid Embedded Engine)"),
-            ("Soil Sensor Status:", "● Modbus Probe Active (RS485 Protocol)"),
+            ("Soil Sensor Status:", "Checking..."),
             ("Data Source & Credits:", "KVK Baramati Soil Testing Laboratory & Agricultural Research"),
             ("Developer & Project Info:", "Antigravity Smart AgTech Engineering Team"),
         ]
 
+        self.sensor_status_label = None
         for idx, (label, val) in enumerate(details):
             l_w = QLabel(label, grid_card)
             l_w.setStyleSheet(f"color: {COLOR_TEXT_MUTED}; font-size: 10px; font-weight: 600;")
             v_w = QLabel(val, grid_card)
             v_w.setStyleSheet(f"color: {COLOR_TEXT_PRIMARY}; font-size: 11px; font-weight: 700;")
 
+            if label == "Soil Sensor Status:":
+                self.sensor_status_label = v_w
+
             gc_l.addWidget(l_w, idx, 0)
             gc_l.addWidget(v_w, idx, 1)
 
         layout.addWidget(grid_card)
         layout.addStretch(1)
+        self.refresh_status()
+
+    def refresh_status(self):
+        """Update live soil sensor hardware status label."""
+        if not self.sensor_status_label:
+            return
+        is_online = SensorService.read_sensor_data().get("is_online", False)
+        if is_online:
+            self.sensor_status_label.setText("● Modbus Probe Active (RS485 Protocol)")
+            self.sensor_status_label.setStyleSheet(f"color: {COLOR_PRIMARY_ACCENT}; font-size: 11px; font-weight: 700;")
+        else:
+            self.sensor_status_label.setText("● Modbus Probe Offline (RS485 Protocol)")
+            self.sensor_status_label.setStyleSheet("color: #ef5350; font-size: 11px; font-weight: 700;")
